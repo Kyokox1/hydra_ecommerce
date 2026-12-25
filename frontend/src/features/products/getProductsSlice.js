@@ -17,7 +17,7 @@ const getProductsSlice = createSlice({
 		},
 
 		getProductsComplete(state, action) {
-			state.data = action.payload;
+			state.data = Array.isArray(action.payload) ? action.payload : [];
 			state.isLoading = false;
 		},
 

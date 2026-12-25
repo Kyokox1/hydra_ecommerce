@@ -37,7 +37,7 @@ const Product = () => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 
-	const { name, price, cost, code, stock } = product;
+	const { name, price, cost, code, stock, description } = product;
 	const priceFormat = currencyFormatter({ value: price });
 	const costFormat = currencyFormatter({ value: cost });
 
@@ -95,18 +95,7 @@ const Product = () => {
 					>
 						<ProductImg display={{ base: 'none', lg: 'block' }} />
 
-						<Text>
-							Lorem ipsum dolor sit amet, consectetur adipiscing
-							elit. Suspendisse mattis elit ac tortor gravida
-							sodales. Curabitur id ex non libero efficitur
-							consectetur vel vitae ipsum. Nullam eros tortor,
-							malesuada vitae justo eu, molestie auctor neque. Ut
-							rhoncus tortor gravida felis molestie scelerisque.
-							Pellentesque maximus velit purus, non aliquet dolor
-							mollis sit amet. Maecenas cursus mi orci, ut
-							bibendum purus lobortis in. In commodo ac dolor in
-							mattis. Nulla facilisi.
-						</Text>
+						<Text>{description}</Text>
 					</Stack>
 
 					{/* Second section */}

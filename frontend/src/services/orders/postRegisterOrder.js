@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from '../auth';
+import { apiFetch } from '~/services/api';
 
 export const postRegisterOrder = async ({ purchaseOrder, jwt }) => {
 	try {
@@ -12,10 +12,7 @@ export const postRegisterOrder = async ({ purchaseOrder, jwt }) => {
 			body: JSON.stringify({ products: purchaseOrder })
 		};
 
-		const response = await fetch(
-			`${API_URL_LOCAL}/api/venta-client`,
-			options
-		);
+		const response = await apiFetch('/api/venta-client', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {

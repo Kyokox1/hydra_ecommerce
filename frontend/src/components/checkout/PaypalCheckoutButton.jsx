@@ -2,36 +2,16 @@ import { PayPalButtons } from '@paypal/react-paypal-js';
 import { useToast } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import { useUserAuth } from '~/hooks/useUserAuth';
-import { PATHS } from '~/constans/pathsRoutes';
-import {
-	extractInfoResgisterProducts,
-	postRegisterOrder
-} from '~/services/orders';
-import { useDispatch } from 'react-redux';
-import { removeAllProducts } from '~/features/products/productsCartSlice';
+import { useCompleteOrder } from '~/hooks/useCompleteOrder';
 
 export const PaypalCheckoutButton = ({ amount, products }) => {
-	const { isUserAuthenticated, jwt } = useUserAuth();
+	const { isUserAuthenticated } = useUserAuth();
+	const { completeOrder } = useCompleteOrder({ products });
 	const toast = useToast();
 	const navigate = useNavigate();
-	const dispatch = useDispatch();
 
 	const sendOrder = (name, data) => {
-		if (data.status === 'COMPLETED') {
-			const purchaseOrder = extractInfoResgisterProducts(products);
-			postRegisterOrder({
-				purchaseOrder,
-				jwt
-			}).then(dispatch(removeAllProducts()));
-
-			navigate(PATHS.SUCCESS);
-
-			toast({
-				description: `Transacción completada por ${name}`,
-				status: 'success',
-				duration: 8000
-			});
-		}
+		if (data.status === 'COMPLETED') return completeOrder(name);
 	};
 
 	const handleCancel = (data) => {
@@ -74,7 +54,7 @@ export const PaypalCheckoutButton = ({ amount, products }) => {
 			onApprove={(data, actions) => {
 				return actions.order.capture().then((details) => {
 					const name = details.payer.name.given_name;
-					sendOrder(name, details);
+					return sendOrder(name, details);
 				});
 			}}
 			onError={handleError}

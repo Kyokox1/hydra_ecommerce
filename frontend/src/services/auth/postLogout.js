@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from './postSignUpUser';
+import { apiFetch } from '~/services/api';
 
 export const postLogoutUser = async ({ jwt }) => {
 	try {
@@ -11,7 +11,7 @@ export const postLogoutUser = async ({ jwt }) => {
 			}
 		};
 
-		const response = await fetch(`${API_URL_LOCAL}/api/logout`, options);
+		const response = await apiFetch('/api/logout', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {

@@ -15,8 +15,7 @@ class ProductController extends Controller
     public function index()
     {
         $products=Product::where('stock','>', 0)->with('category')->get();
-        return view('admin.products.index');
-      
+        return response()->json($products);
     }
     public function filterProduct(Request $request){
         $products=Product::search($request->column,$request->search);

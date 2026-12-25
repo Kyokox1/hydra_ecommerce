@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { PayPalScriptProvider } from '@paypal/react-paypal-js';
 import { initialOptions } from './constans/paypalOptions';
+import { IS_DEMO } from './services/api';
 
 // styles
 import { ChakraProvider } from '@chakra-ui/react';
@@ -24,7 +25,10 @@ root.render(
 		<Provider store={store}>
 			<PersistGate loading={null} persistor={persistor}>
 				<SearchProvider>
-					<PayPalScriptProvider options={initialOptions}>
+					<PayPalScriptProvider
+						options={initialOptions}
+						deferLoading={IS_DEMO}
+					>
 						<ChakraProvider theme={theme}>
 							<App />
 						</ChakraProvider>

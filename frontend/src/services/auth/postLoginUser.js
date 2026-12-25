@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from './postSignUpUser';
+import { apiFetch } from '~/services/api';
 
 export const postLoginUser = async ({ email, password }) => {
 	try {
@@ -15,10 +15,7 @@ export const postLoginUser = async ({ email, password }) => {
 			})
 		};
 
-		const response = await fetch(
-			`${API_URL_LOCAL}/api/auth/login`,
-			options
-		);
+		const response = await apiFetch('/api/auth/login', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {

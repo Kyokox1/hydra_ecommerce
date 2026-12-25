@@ -3,6 +3,8 @@ import { Flex, Box, useDisclosure } from '@chakra-ui/react';
 // ? components and hooks
 import { PaymentInformation } from '~/components/checkout/PaymentInformation';
 import { PaypalCheckoutButton } from '~/components/checkout/PaypalCheckoutButton';
+import { DemoCheckoutButton } from '~/components/checkout/DemoCheckoutButton';
+import { IS_DEMO } from '~/services/api';
 import { PayModal } from '~/components/pay-modal/PayModal';
 import { PresentDedication } from '~/components/checkout/PresentDedication';
 import { useShipping } from '~/hooks/useShipping';
@@ -66,10 +68,14 @@ const Checkout = () => {
 					{/* </ButtonOrange> */}
 					{/* </Flex> */}
 					<Box w='310px' m='0 auto'>
-						<PaypalCheckoutButton
-							amount={totalCost}
-							products={productsCart}
-						/>
+						{IS_DEMO ? (
+							<DemoCheckoutButton products={productsCart} />
+						) : (
+							<PaypalCheckoutButton
+								amount={totalCost}
+								products={productsCart}
+							/>
+						)}
 					</Box>
 				</Flex>
 			</Flex>

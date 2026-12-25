@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from '../auth';
+import { apiFetch } from '~/services/api';
 
 export const getProducts = async () => {
 	try {
@@ -10,7 +10,7 @@ export const getProducts = async () => {
 			}
 		};
 
-		const response = await fetch(`${API_URL_LOCAL}/api/products`, options);
+		const response = await apiFetch('/api/products', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {

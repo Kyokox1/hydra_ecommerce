@@ -1,4 +1,4 @@
-export const API_URL_LOCAL = 'http://127.0.0.1:8000';
+import { apiFetch } from '~/services/api';
 
 export const postSignUpUser = async ({
 	name,
@@ -22,10 +22,7 @@ export const postSignUpUser = async ({
 			})
 		};
 
-		const response = await fetch(
-			`${API_URL_LOCAL}/api/auth/signup`,
-			options
-		);
+		const response = await apiFetch('/api/auth/signup', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {

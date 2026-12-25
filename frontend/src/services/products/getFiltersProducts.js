@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from '../auth';
+import { apiFetch } from '~/services/api';
 
 export const getFiltersProducts = async ({ search = '', name = 'name' }) => {
 	try {
@@ -10,8 +10,10 @@ export const getFiltersProducts = async ({ search = '', name = 'name' }) => {
 			}
 		};
 
-		const response = await fetch(
-			`${API_URL_LOCAL}/api/products/search?search=${search}&column=${name}`,
+		const response = await apiFetch(
+			`/api/products/search?search=${encodeURIComponent(
+				search
+			)}&column=${name}`,
 			options
 		);
 		const data = await response.json();

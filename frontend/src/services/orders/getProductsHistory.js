@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from '../auth';
+import { apiFetch } from '~/services/api';
 
 export const getProductsHistory = async ({ jwt }) => {
 	try {
@@ -11,10 +11,7 @@ export const getProductsHistory = async ({ jwt }) => {
 			}
 		};
 
-		const response = await fetch(
-			`${API_URL_LOCAL}/api/mis-ordenes`,
-			options
-		);
+		const response = await apiFetch('/api/mis-ordenes', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {

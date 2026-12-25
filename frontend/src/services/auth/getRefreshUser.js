@@ -1,4 +1,4 @@
-import { API_URL_LOCAL } from './postSignUpUser';
+import { apiFetch } from '~/services/api';
 
 export const getRefreshUser = async ({ jwt }) => {
 	try {
@@ -11,10 +11,7 @@ export const getRefreshUser = async ({ jwt }) => {
 			}
 		};
 
-		const response = await fetch(
-			`${API_URL_LOCAL}/api/refresh_user`,
-			options
-		);
+		const response = await apiFetch('/api/refresh_user', options);
 		const data = await response.json();
 		return data;
 	} catch (error) {
